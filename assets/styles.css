@@ -1080,6 +1080,55 @@ tr:last-child td {
   display: none;
 }
 
+/* AI 学习交流二维码卡片 */
+.qr-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  padding: 12px;
+  text-align: center;
+}
+
+.toc-qr-card {
+  margin-top: 22px;
+}
+
+.sidebar-qr-card {
+  display: none;
+  margin-bottom: 14px;
+}
+
+.qr-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 8px;
+}
+
+.qr-img-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.qr-img-wrap img {
+  display: block;
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+}
+
+.qr-desc {
+  font-size: 11.5px;
+  color: var(--fg-subtle);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
 /* 响应式 */
 .sidebar-backdrop {
   display: none;
@@ -1095,6 +1144,9 @@ tr:last-child td {
   }
   .toc-aside {
     display: none;
+  }
+  .sidebar-qr-card {
+    display: block;
   }
 }
 

@@ -3,7 +3,15 @@
 基于 [OpenAI / ChatGPT 官方中文文档](https://learn.chatgpt.com/zh-Hans/docs/cloud) 整理的 **Codex 云端（Codex Cloud）** 系统化中文学习与搭建网站。
 
 - **GitHub 仓库**：[https://github.com/helihui/CodexCloudCN](https://github.com/helihui/CodexCloudCN)
-- **GitHub Pages**：[https://helihui.github.io/CodexCloudCN/](https://helihui.github.io/CodexCloudCN/)（需在仓库 Settings → Pages 中启用 `main` 分支根目录）
+- **GitHub Pages**：[https://helihui.github.io/CodexCloudCN/](https://helihui.github.io/CodexCloudCN/)（已启用 `main` 分支根目录自动部署）
+
+## AI 学习交流
+
+微信扫码加入 **AI 学习交流**，获取更多 Codex / AI 工程化实战资料：
+
+<p align="center">
+  <img src="./assets/ai-learning-qr.png" alt="AI 学习交流微信二维码" width="220" />
+</p>
 
 ## 网站内容模块
 
