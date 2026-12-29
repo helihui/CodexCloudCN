@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodexCloudCN — Codex 云端中文学习与搭建指南</title>
+  <meta name="description" content="基于 OpenAI / ChatGPT 官方中文文档整理的 Codex 云端（Codex Cloud）学习与环境搭建互动指南，涵盖云端环境创建、网络密钥、Tailscale VPN、OIDC 云身份、GitHub/GitLab/Slack/Linear 集成与安全实践。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 12l7-4 7 4v8l-7 4-7-4z' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="menu-toggle" class="icon-btn mobile-only" aria-label="展开或收起目录">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a href="#overview" class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.1"/>
+              <path d="M8.5 11.8L16 7.5l7.5 4.3v8.4L16 24.5l-7.5-4.3z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="16" cy="16" r="3" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">CodexCloudCN</span>
+          <span class="brand-badge">中文搭建指南</span>
+        </a>
+      </div>
+
+      <nav class="header-nav desktop-only" aria-label="主导航">
+        <a href="#overview" data-nav="overview">快速入门</a>
+        <a href="#create-env" data-nav="create-env">环境搭建</a>
+        <a href="#builder" data-nav="builder">配置生成器</a>
+        <a href="#checklist" data-nav="checklist">上线自检</a>
+      </nav>
+
+      <div class="header-right">
+        <button id="search-trigger" class="search-trigger" aria-label="搜索文档 (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <span class="search-placeholder">搜索搭建文档...</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button id="theme-toggle" class="icon-btn" aria-label="切换浅色或深色主题" title="切换主题">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a href="https://github.com/helihui/CodexCloudCN" target="_blank" rel="noopener noreferrer" class="icon-btn" title="访问 GitHub 仓库" aria-label="GitHub 仓库">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端遮罩 -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <!-- 主体三栏布局 -->
+  <div class="layout">
+    <!-- 左侧目录导航 -->
+    <aside id="sidebar" class="sidebar" aria-label="文档目录">
+      <div class="sidebar-inner">
+        <div class="sidebar-progress">
+          <div class="progress-meta">
+            <span>学习进度</span>
+            <span id="read-progress-text">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div id="read-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div id="sidebar-nav"></div>
+        <div class="sidebar-footer">
+          <a href="https://learn.chatgpt.com/zh-Hans/docs/cloud" target="_blank" rel="noopener noreferrer">
+            ↗ 官方中文文档源站
+          </a>
+          <div class="sidebar-note">整理自 OpenAI 官方文档 · 持续更新</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中间正文区 -->
+    <main class="content-area">
+      <article id="doc-article" class="doc-article">
+        <!-- 动态渲染 -->
+      </article>
+      <div id="doc-pager" class="doc-pager"></div>
+      <footer class="doc-footer">
+        <div>
+          <strong>CodexCloudCN</strong> · Codex 云端中文学习与搭建指南
+        </div>
+        <div class="footer-links">
+          <a href="https://learn.chatgpt.com/zh-Hans/docs/cloud" target="_blank" rel="noopener noreferrer">官方文档</a>
+          <span>·</span>
+          <a href="https://learn.chatgpt.com/zh-Hans/docs/environments/cloud-environments" target="_blank" rel="noopener noreferrer">云端环境</a>
+          <span>·</span>
+          <a href="https://github.com/helihui/CodexCloudCN" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- 右侧本页大纲 -->
+    <aside class="toc-aside" aria-label="本页目录">
+      <div class="toc-sticky">
+        <div class="toc-title">本页内容</div>
+        <nav id="page-toc" class="toc-list"></nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 搜索弹窗 -->
+  <div id="search-modal" class="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索文档">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="输入关键词搜索：Tailscale、网络密钥、OIDC、Slack、AGENTS.md..." autocomplete="off" />
+        <button id="search-close" class="kbd-btn" aria-label="关闭搜索">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
